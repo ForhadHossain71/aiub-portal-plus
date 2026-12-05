@@ -1,0 +1,7 @@
+# Normalise line endings for text files
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.wasm binary
+*.gz binary

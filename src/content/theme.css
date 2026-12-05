@@ -1,0 +1,549 @@
+/* AIUB Portal Plus - portal theme. Everything is scoped to html.pp-on so turning the extension off restores the original look. */
+
+html.pp-on {
+    --pp-bg: #f3f6fb;
+    --pp-surface: #ffffff;
+    --pp-surface-2: #f5f7fb;
+    --pp-border: #e3e8f1;
+    --pp-text: #0f172a;
+    --pp-text-2: #475569;
+    --pp-muted: #8a96a8;
+    --pp-accent: #1d6ff2;
+    --pp-accent-2: #4f46e5;
+    --pp-accent-soft: #eaf2ff;
+    --pp-success: #059669;
+    --pp-success-soft: #e8f8f1;
+    --pp-warn: #b45309;
+    --pp-warn-soft: #fff6e6;
+    --pp-danger: #dc2626;
+    --pp-danger-soft: #fdeeee;
+    --pp-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -14px rgba(15, 23, 42, 0.18);
+    --pp-glow: rgba(29, 111, 242, 0.32);
+    --pp-font: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+}
+
+html.pp-on,
+html.pp-on body {
+    background: var(--pp-bg) !important;
+}
+
+html.pp-on body {
+    color: var(--pp-text);
+    font-family: var(--pp-font) !important;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+html.pp-on h1, html.pp-on h2, html.pp-on h3, html.pp-on h4, html.pp-on h5, html.pp-on h6,
+html.pp-on .h1, html.pp-on .h2, html.pp-on .h3, html.pp-on .h4, html.pp-on .h5, html.pp-on .h6 {
+    font-family: var(--pp-font);
+    color: var(--pp-text);
+}
+
+html.pp-on a { color: var(--pp-accent); }
+html.pp-on a:hover, html.pp-on a:focus { color: var(--pp-accent-2); }
+html.pp-on hr { border-color: var(--pp-border); }
+html.pp-on ::selection { background: var(--pp-accent-soft); }
+
+/* Layout */
+html.pp-on body > .container {
+    width: auto;
+    max-width: 1340px;
+    padding: 0 20px;
+}
+html.pp-on body > .container > br:first-child { display: none; }
+
+/* Top bar */
+html.pp-on nav.navbar.navbar-default {
+    background: var(--pp-surface) !important;
+    border: 1px solid var(--pp-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--pp-shadow);
+    margin: 16px 0 18px;
+    padding: 6px 10px;
+    min-height: 0;
+}
+html.pp-on nav.navbar .navbar-brand.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: 56px;
+    margin: 4px 14px 4px 2px;
+    padding: 0 6px 0 54px;
+    background: url("https://portal.aiub.edu/Content/Images/aiub_logo_92x92.png") 4px center / 42px 42px no-repeat !important;
+    border-radius: 12px;
+    text-decoration: none;
+}
+html.pp-on nav.navbar .navbar-brand.logo::before {
+    content: "AIUB";
+    font: 800 21px/1 var(--pp-font);
+    letter-spacing: -0.4px;
+    color: var(--pp-accent);
+}
+html.pp-on nav.navbar .navbar-brand.logo::after {
+    content: "Portal";
+    font: 600 21px/1 var(--pp-font);
+    letter-spacing: -0.4px;
+    color: var(--pp-text);
+}
+html.pp-on nav.navbar .navbar-brand.logo:hover { background-color: var(--pp-accent-soft) !important; }
+html.pp-on nav.navbar .navbar-nav > li > a {
+    color: var(--pp-text-2) !important;
+    font-weight: 600;
+    border-radius: 10px;
+    margin: 12px 2px;
+    padding: 9px 14px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+html.pp-on nav.navbar .navbar-nav > li > a:hover,
+html.pp-on nav.navbar .navbar-nav > li > a:focus,
+html.pp-on nav.navbar .navbar-nav > .open > a {
+    color: var(--pp-accent) !important;
+    background: var(--pp-accent-soft) !important;
+}
+html.pp-on nav.navbar .navbar-nav > li > a .glyphicon { opacity: 0.75; margin-right: 2px; }
+html.pp-on nav.navbar .navbar-toggle {
+    border-color: var(--pp-border);
+    border-radius: 10px;
+    margin-top: 16px;
+}
+html.pp-on nav.navbar .navbar-toggle .icon-bar { background: var(--pp-text-2); }
+html.pp-on nav.navbar .navbar-toggle:hover,
+html.pp-on nav.navbar .navbar-toggle:focus { background: var(--pp-accent-soft); }
+html.pp-on nav.navbar .navbar-collapse { border-color: var(--pp-border); box-shadow: none; }
+html.pp-on nav.navbar .dropdown-menu {
+    background: var(--pp-surface);
+    border: 1px solid var(--pp-border);
+    border-radius: 12px;
+    box-shadow: var(--pp-shadow);
+    padding: 6px;
+}
+html.pp-on nav.navbar .dropdown-menu > li > a { color: var(--pp-text); border-radius: 8px; padding: 8px 12px; }
+html.pp-on nav.navbar .dropdown-menu > li > a:hover { background: var(--pp-accent-soft); color: var(--pp-accent); }
+
+/* Notifications */
+html.pp-on #notifications {
+    background: var(--pp-surface) !important;
+    border: 1px solid var(--pp-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--pp-shadow) !important;
+    color: var(--pp-text);
+    overflow: hidden;
+}
+html.pp-on #notifications h3 {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 16px;
+    margin: 0;
+    border-bottom: 1px solid var(--pp-border);
+    background: var(--pp-surface) !important;
+    color: var(--pp-text) !important;
+}
+html.pp-on #notifications [style*="lightblue"] {
+    background: var(--pp-accent-soft) !important;
+    color: var(--pp-text) !important;
+    border-radius: 12px !important;
+}
+html.pp-on #noti_Counter {
+    background: var(--pp-danger) !important;
+    border-radius: 999px !important;
+}
+
+/* Sidebar */
+html.pp-on #navigation-bar .panel-group .panel,
+html.pp-on .drawer .panel-group .panel {
+    background: var(--pp-surface);
+    border: 1px solid var(--pp-border);
+    border-radius: 14px !important;
+    box-shadow: none;
+    margin: 0 0 10px !important;
+    overflow: hidden;
+}
+html.pp-on #navigation-bar .panel-heading,
+html.pp-on .drawer .panel-heading {
+    background: transparent !important;
+    border: 0;
+    padding: 0;
+}
+html.pp-on #navigation-bar .panel-title > a,
+html.pp-on .drawer .panel-title > a {
+    display: block;
+    padding: 13px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--pp-text) !important;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+html.pp-on #navigation-bar .panel-title > a:hover,
+html.pp-on .drawer .panel-title > a:hover { background: var(--pp-surface-2); }
+html.pp-on #navigation-bar .panel-title > a > .fa:first-child,
+html.pp-on .drawer .panel-title > a > .fa:first-child {
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 8px;
+    margin-right: 6px;
+    color: var(--pp-accent);
+    background: var(--pp-accent-soft);
+}
+html.pp-on #navigation-bar .panel-title .fa-caret-down,
+html.pp-on .drawer .panel-title .fa-caret-down { color: var(--pp-muted); margin-top: 5px; }
+html.pp-on #navigation-bar .panel-collapse,
+html.pp-on .drawer .panel-collapse { border-top: 1px solid var(--pp-border); }
+html.pp-on .list-group-item {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    color: var(--pp-text-2) !important;
+    margin: 2px 6px;
+    padding: 9px 12px;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+html.pp-on #navigation-bar .panel-collapse > div,
+html.pp-on .drawer .panel-collapse > div { padding: 6px 0; }
+html.pp-on .list-group-item:hover,
+html.pp-on .list-group-item:focus {
+    background: var(--pp-accent-soft) !important;
+    color: var(--pp-accent) !important;
+}
+html.pp-on .list-group-item .glyphicon { opacity: 0.6; margin-right: 4px; }
+html.pp-on .drawer .drawer-contents {
+    background: var(--pp-bg) !important;
+    box-shadow: var(--pp-shadow);
+}
+html.pp-on .drawer .drawer-menu-link { color: var(--pp-text-2); }
+
+/* Panels / cards */
+html.pp-on #main-content .panel {
+    background: var(--pp-surface);
+    border: 1px solid var(--pp-border);
+    border-radius: 16px;
+    box-shadow: var(--pp-shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+html.pp-on #main-content .panel > .panel-heading {
+    background: transparent !important;
+    border-bottom: 1px solid var(--pp-border) !important;
+    color: var(--pp-text) !important;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 18px;
+}
+html.pp-on #main-content .panel > .panel-heading a { font-weight: 600; }
+html.pp-on #main-content .panel-body { padding: 16px 18px; color: var(--pp-text); }
+html.pp-on #main-content .panel-footer {
+    background: var(--pp-surface-2) !important;
+    border-top: 1px solid var(--pp-border) !important;
+    padding: 10px 16px;
+}
+html.pp-on #main-content .panel-footer .fa { margin: 0 6px; color: var(--pp-muted); }
+html.pp-on #main-content .panel-footer a { font-family: var(--pp-font); font-weight: 600; margin-left: 4px; }
+html.pp-on #main-content .panel .panel {
+    box-shadow: none;
+    border-radius: 12px;
+}
+html.pp-on #main-content .panel-primary { border-color: var(--pp-border); }
+html.pp-on #main-content .course-list-panel { font-weight: 700; line-height: 1.6; }
+html.pp-on #main-content .course-list-panel label { font-weight: 500; color: var(--pp-text-2); }
+
+/* Class schedule panel */
+html.pp-on .scheduleTable .row { border-top: 1px solid var(--pp-border) !important; padding: 6px 0; }
+html.pp-on .scheduleTable .row:first-child { border-top: none !important; }
+html.pp-on .scheduleTable label { color: var(--pp-text); font-weight: 700; }
+
+/* Alerts */
+html.pp-on .alert {
+    border-radius: 14px;
+    border: 1px solid transparent;
+    padding: 14px 18px;
+    box-shadow: none;
+    color: var(--pp-text);
+}
+html.pp-on .alert-info { background: var(--pp-accent-soft); border-color: color-mix(in srgb, var(--pp-accent) 22%, transparent); }
+html.pp-on .alert-success { background: var(--pp-success-soft); border-color: color-mix(in srgb, var(--pp-success) 22%, transparent); }
+html.pp-on .alert-warning { background: var(--pp-warn-soft); border-color: color-mix(in srgb, var(--pp-warn) 22%, transparent); }
+html.pp-on .alert-danger { background: var(--pp-danger-soft); border-color: color-mix(in srgb, var(--pp-danger) 22%, transparent); }
+html.pp-on .alert a { font-weight: 700; }
+html.pp-on .alert .table,
+html.pp-on .alert table { background: transparent !important; }
+html.pp-on .alert table td { border-color: color-mix(in srgb, var(--pp-text) 10%, transparent) !important; background: transparent !important; }
+html.pp-on .well {
+    background: var(--pp-surface-2);
+    border: 1px solid var(--pp-border);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+/* Tables */
+html.pp-on #main-content .table {
+    color: var(--pp-text);
+    background: transparent;
+    font-size: 13.5px;
+}
+html.pp-on #main-content .table > thead > tr > th,
+html.pp-on #main-content .table > tbody > tr > th,
+html.pp-on #main-content .table > tbody > tr > td,
+html.pp-on #main-content .table > thead > tr > td {
+    border-color: var(--pp-border) !important;
+    padding: 9px 12px;
+    vertical-align: middle;
+}
+html.pp-on #main-content .table > thead > tr > th,
+html.pp-on #main-content .table > thead > tr > td,
+html.pp-on #main-content .table > tbody > tr:first-child > th {
+    background: var(--pp-surface-2);
+    color: var(--pp-text-2);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+html.pp-on #main-content .table-bordered { border-color: var(--pp-border) !important; border-radius: 12px; overflow: hidden; border-collapse: separate; border-spacing: 0; }
+html.pp-on #main-content .table-striped > tbody > tr:nth-of-type(odd),
+html.pp-on #main-content .table-striped > tbody > tr:nth-of-type(odd) > td,
+html.pp-on #main-content .table-striped > tbody > tr:nth-of-type(odd) > th { background-color: var(--pp-surface-2) !important; }
+html.pp-on #main-content .table > tbody > tr > td,
+html.pp-on #main-content .table > tbody > tr > th { color: var(--pp-text); }
+html.pp-on #main-content .table-hover > tbody > tr:hover,
+html.pp-on #main-content .table > tbody > tr:hover > td { background-color: color-mix(in srgb, var(--pp-accent) 5%, transparent); }
+html.pp-on #main-content .table > tbody > tr > td[colspan] { font-weight: 700; color: var(--pp-text); }
+html.pp-on #main-content .table-responsive { border: 0; border-radius: 12px; }
+
+/* Buttons, labels and forms */
+html.pp-on .btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 7px 14px;
+    transition: all 0.2s ease;
+    box-shadow: none;
+}
+html.pp-on .btn-primary,
+html.pp-on .btn-info {
+    color: #fff !important;
+    border: 0;
+    background: linear-gradient(135deg, var(--pp-accent), var(--pp-accent-2));
+    box-shadow: 0 6px 16px -8px var(--pp-glow);
+}
+html.pp-on .btn-primary:hover,
+html.pp-on .btn-info:hover { filter: brightness(1.06); }
+html.pp-on .btn-default {
+    background: var(--pp-surface);
+    color: var(--pp-text);
+    border: 1px solid var(--pp-border);
+}
+html.pp-on .btn-default:hover { border-color: var(--pp-accent); color: var(--pp-accent); background: var(--pp-accent-soft); }
+html.pp-on .btn-success { background: var(--pp-success); border-color: var(--pp-success); color: #fff !important; }
+html.pp-on .btn-danger { background: var(--pp-danger); border-color: var(--pp-danger); color: #fff !important; }
+/* Portal home action links: the portal paints these three as coloured
+   buttons, but the Registration one keeps the default blue link text on
+   its bright red background — unreadable (its
+   two neighbours correctly use white). Force readable white text. */
+html.pp-on #main-content a[href="/Student/Registration"],
+html.pp-on #main-content a[href^="/Student/Registration?"],
+html.pp-on #main-content a[href="/Student/IdentityInformation"],
+html.pp-on #main-content a[href^="/Student/IdentityInformation?"],
+html.pp-on #main-content a[href="/Student/CovidVaccine"],
+html.pp-on #main-content a[href^="/Student/CovidVaccine?"] {
+    color: #fff !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+html.pp-on #main-content a[href="/Student/Registration"]:hover,
+html.pp-on #main-content a[href="/Student/IdentityInformation"]:hover,
+html.pp-on #main-content a[href="/Student/CovidVaccine"]:hover { color: #fff !important; text-decoration: none; }
+
+html.pp-on .label {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.32em 0.75em;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+html.pp-on .label-success { background: var(--pp-success-soft); color: var(--pp-success); }
+html.pp-on .label-info,
+html.pp-on .label-primary { background: var(--pp-accent-soft); color: var(--pp-accent); }
+html.pp-on .label-warning { background: var(--pp-warn-soft); color: var(--pp-warn); }
+html.pp-on .label-danger { background: var(--pp-danger-soft); color: var(--pp-danger); }
+html.pp-on .label-default { background: var(--pp-surface-2); color: var(--pp-text-2); }
+html.pp-on .badge { background: var(--pp-accent); border-radius: 999px; }
+
+html.pp-on .form-control {
+    background: var(--pp-surface);
+    color: var(--pp-text);
+    border: 1px solid var(--pp-border);
+    border-radius: 10px;
+    box-shadow: none;
+    height: auto;
+    min-height: 36px;
+    padding: 7px 12px;
+}
+html.pp-on .form-control:focus {
+    border-color: var(--pp-accent);
+    box-shadow: 0 0 0 3px var(--pp-accent-soft);
+}
+html.pp-on select.form-control { padding-right: 28px; }
+
+html.pp-on .nav-tabs { border-bottom-color: var(--pp-border); }
+html.pp-on .nav-tabs > li > a { border-radius: 10px 10px 0 0; color: var(--pp-text-2); font-weight: 600; }
+html.pp-on .nav-tabs > li.active > a,
+html.pp-on .nav-tabs > li.active > a:hover,
+html.pp-on .nav-tabs > li.active > a:focus {
+    background: var(--pp-surface);
+    color: var(--pp-accent);
+    border-color: var(--pp-border) var(--pp-border) transparent;
+}
+html.pp-on .nav-tabs > li > a:hover { background: var(--pp-surface-2); border-color: transparent; }
+html.pp-on .pagination > li > a,
+html.pp-on .pagination > li > span { background: var(--pp-surface); border-color: var(--pp-border); color: var(--pp-text-2); }
+html.pp-on .pagination > .active > a,
+html.pp-on .pagination > .active > span { background: var(--pp-accent); border-color: var(--pp-accent); color: #fff; }
+
+html.pp-on .modal-content {
+    background: var(--pp-surface);
+    border: 1px solid var(--pp-border);
+    border-radius: 18px;
+    box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.45);
+    color: var(--pp-text);
+}
+html.pp-on .modal-header,
+html.pp-on .modal-footer { border-color: var(--pp-border); }
+html.pp-on .close { color: var(--pp-text); text-shadow: none; }
+
+html.pp-on .text-muted { color: var(--pp-muted) !important; }
+html.pp-on .text-primary { color: var(--pp-accent) !important; }
+html.pp-on .text-success { color: var(--pp-success) !important; }
+html.pp-on .text-danger { color: var(--pp-danger) !important; }
+html.pp-on .text-warning { color: var(--pp-warn) !important; }
+
+/* Scrollbars */
+html.pp-on ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.pp-on ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--pp-text) 18%, transparent); border-radius: 999px; border: 2px solid var(--pp-bg); }
+html.pp-on ::-webkit-scrollbar-track { background: transparent; }
+
+/* Teams password */
+html.pp-on.pp-hide-secret #main-content .alert-success table tr:last-child > td:last-child:not(.pp-secret-cell),
+html.pp-on.pp-hide-secret .pp-secret-cell:not(.pp-revealed) .pp-secret-text {
+    filter: blur(6px);
+    user-select: none;
+}
+html.pp-on .pp-secret-text { transition: filter 0.2s ease; }
+html.pp-on .pp-secret-actions { display: inline-flex; gap: 6px; margin-left: 12px; vertical-align: middle; }
+html.pp-on .pp-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: 600 12px/1 var(--pp-font);
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--pp-border);
+    background: var(--pp-surface);
+    color: var(--pp-text-2);
+    cursor: pointer;
+}
+html.pp-on .pp-mini-btn:hover { color: var(--pp-accent); border-color: var(--pp-accent); }
+html.pp-on .pp-mini-btn .pp-i { width: 13px; height: 13px; }
+html.pp-on:not(.pp-hide-secret) .pp-secret-actions [data-act="show"] { display: none; }
+
+/* Section page: tabs, teacher picker and the TSF calendar (FullCalendar) */
+html.pp-on #main-content .tab-content,
+html.pp-on #main-content .tab-pane { background: transparent !important; color: var(--pp-text); }
+html.pp-on #main-content .tab-content label,
+html.pp-on #main-content .form-horizontal .control-label { color: var(--pp-text-2) !important; font-weight: 600; }
+html.pp-on .fc { color: var(--pp-text); font-family: var(--pp-font); }
+html.pp-on .fc table { background: transparent !important; }
+html.pp-on .fc th,
+html.pp-on .fc td,
+html.pp-on .fc-unthemed th,
+html.pp-on .fc-unthemed td,
+html.pp-on .fc-unthemed thead,
+html.pp-on .fc-unthemed tbody,
+html.pp-on .fc-unthemed .fc-divider,
+html.pp-on .fc-unthemed .fc-row,
+html.pp-on .fc-unthemed .fc-content,
+html.pp-on .fc-unthemed .fc-popover,
+html.pp-on .fc-unthemed .fc-list-view,
+html.pp-on .fc-widget-header,
+html.pp-on .fc-widget-content,
+html.pp-on .fc-border-separate th,
+html.pp-on .fc-border-separate td { border-color: var(--pp-border) !important; }
+html.pp-on .fc-widget-content,
+html.pp-on .fc-unthemed td,
+html.pp-on .fc-agenda-slots td,
+html.pp-on .fc-view-container,
+html.pp-on .fc-view > table { background-color: transparent !important; }
+html.pp-on .fc-widget-header,
+html.pp-on .fc th,
+html.pp-on .fc-day-header,
+html.pp-on .fc-col-header-cell {
+    background: var(--pp-surface-2) !important;
+    color: var(--pp-text-2) !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 0 !important;
+}
+html.pp-on .fc-axis,
+html.pp-on .fc-agenda-axis,
+html.pp-on .fc-time,
+html.pp-on .fc-timegrid-slot-label { color: var(--pp-muted) !important; font-size: 12px; }
+html.pp-on .fc-minor td,
+html.pp-on .fc-slats .fc-minor td,
+html.pp-on .fc-agenda-slots .fc-minor th,
+html.pp-on .fc-agenda-slots .fc-minor td { border-top-color: color-mix(in srgb, var(--pp-border) 55%, transparent) !important; }
+html.pp-on .fc-today,
+html.pp-on .fc-state-highlight,
+html.pp-on .fc-day-today,
+html.pp-on .fc-unthemed .fc-today,
+html.pp-on td.fc-today { background: color-mix(in srgb, var(--pp-accent) 8%, transparent) !important; }
+
+html.pp-on .fc-event,
+html.pp-on a.fc-event,
+html.pp-on .fc-time-grid-event,
+html.pp-on .fc-timegrid-event {
+    border: 0 !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 10px -6px rgba(15, 23, 42, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+html.pp-on .fc-event:not([style*="background-color"]) {
+    background: linear-gradient(160deg, var(--pp-accent), color-mix(in srgb, var(--pp-accent) 70%, #0e7490)) !important;
+}
+html.pp-on .fc-event[style*="background-color: blue"],
+html.pp-on .fc-event[style*="background-color:blue"] {
+    background: linear-gradient(160deg, #8b5cf6, #6366f1) !important;
+}
+html.pp-on .fc-event:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.55); z-index: 5 !important; }
+html.pp-on .fc-event,
+html.pp-on .fc-event *,
+html.pp-on a.fc-event,
+html.pp-on a.fc-event:hover,
+html.pp-on .fc-event .fc-title,
+html.pp-on .fc-event .fc-time,
+html.pp-on .fc-event-inner,
+html.pp-on .fc-event-title,
+html.pp-on .fc-event-time {
+    color: #fff !important;
+    text-decoration: none !important;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+html.pp-on .fc-event .fc-time,
+html.pp-on .fc-event-time { font-size: 10.5px !important; font-weight: 600; opacity: 0.9; }
+html.pp-on .fc-event .fc-title,
+html.pp-on .fc-event-title { font-size: 11.5px !important; font-weight: 700; line-height: 1.3; }
+html.pp-on .fc-event .fc-content,
+html.pp-on .fc-event-inner { padding: 3px 5px; }
+html.pp-on .fc-event .fc-bg { opacity: 0; }
+
+/* Loading overlay */
+html.pp-on #backOpacity { background: color-mix(in srgb, var(--pp-bg) 70%, transparent) !important; }
+
+@media (max-width: 991px) {
+    html.pp-on body > .container { padding: 0 12px; }
+    html.pp-on nav.navbar.navbar-default { margin-top: 10px; }
+}

@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Packaged builds (upload these to GitHub Releases instead)
+*.zip
+*.crx
+*.pem
+
+# Logs
+*.log

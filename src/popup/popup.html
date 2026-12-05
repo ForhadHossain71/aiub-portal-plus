@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>AIUB Portal Plus</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="../shared/components.css">
+</head>
+<body>
+    <header class="top">
+        <div class="brand">
+            <img src="../../icons/icon48.png" alt="" class="logo">
+            <div>
+                <div class="brand-name">Portal Plus</div>
+                <div class="brand-sub" id="who">AIUB student portal</div>
+            </div>
+        </div>
+        <div class="top-actions">
+            <button class="icon-btn" id="syncBtn" title="Sync now" aria-label="Sync now">
+                <svg class="pp-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <button class="icon-btn power-btn is-on" id="powerBtn" title="Portal Plus theme: ON — click to turn off" aria-label="Toggle Portal Plus theme" aria-pressed="true">
+                <svg class="pp-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <div id="verLine" class="ver-line"></div>
+
+    <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="overview" role="tab">Home</button>
+        <button class="tab" data-tab="routine" role="tab">Routine</button>
+        <button class="tab" data-tab="exams" role="tab">Exams</button>
+        <button class="tab" data-tab="marks" role="tab">Marks</button>
+        <button class="tab" data-tab="cgpa" role="tab">CGPA</button>
+        <button class="tab" data-tab="settings" role="tab" aria-label="Settings">
+            <svg class="pp-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+    </nav>
+
+    <main>
+        <section class="view" id="empty" hidden>
+            <div class="empty">
+                <div class="empty-art">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                </div>
+                <h2>Let's set up your dashboard</h2>
+                <p>Open the AIUB portal and sign in. Your routine, exams and results will sync automatically and stay on this device.</p>
+                <button class="pp-btn pp-btn-primary" id="openPortal">Open AIUB Portal</button>
+                <div class="sync-msg" id="emptyMsg"></div>
+            </div>
+        </section>
+
+        <section class="view active" id="overview" data-view="overview"></section>
+        <section class="view" id="routine" data-view="routine"></section>
+        <section class="view" id="exams" data-view="exams"></section>
+        <section class="view" id="marks" data-view="marks"></section>
+        <section class="view" id="cgpa" data-view="cgpa"></section>
+
+        <section class="view" id="settings" data-view="settings">
+            <div class="group-label">Portal</div>
+            <div class="set-card">
+                <label class="set-row">
+                    <span><b>Portal Plus theme</b><small>New look and dashboard on the portal — same as the power button above</small></span>
+                    <span class="switch"><input type="checkbox" data-setting="enabled"><i></i></span>
+                </label>
+                <label class="set-row">
+                    <span><b>Hide Teams password</b><small>Blur it on the portal home page</small></span>
+                    <span class="switch"><input type="checkbox" data-setting="hideTeamsPassword"><i></i></span>
+                </label>
+                <label class="set-row">
+                    <span><b>Notice &amp; notes alerts</b><small>Badge and notification when teachers post</small></span>
+                    <span class="switch"><input type="checkbox" data-setting="notifyUpdates"><i></i></span>
+                </label>
+                <label class="set-row">
+                    <span><b>Remember student ID</b><small>Pre-fills the login page</small></span>
+                    <span class="switch"><input type="checkbox" data-setting="rememberId"><i></i></span>
+                </label>
+                <label class="set-row">
+                    <span><b>Auto login</b><small>Solves the math CAPTCHA and signs you in as soon as ID + password are filled</small></span>
+                    <span class="switch"><input type="checkbox" data-setting="autoLogin"><i></i></span>
+                </label>
+                <div class="set-row">
+                    <span><b>Portal password</b><small>No password is saved — you type it, or your browser autofills it, and auto login does the rest</small></span>
+                </div>
+                <label class="set-row">
+                    <span><b>Hide money amounts</b><small>Blur your account balance</small></span>
+                    <span class="switch"><input type="checkbox" data-setting="hideMoney"><i></i></span>
+                </label>
+            </div>
+
+            <div class="group-label">Data</div>
+            <div class="set-card">
+                <div class="set-row">
+                    <span><b>Last synced</b><small id="syncedLabel">Never</small></span>
+                    <button class="pp-btn pp-btn-ghost" id="syncNow">Sync now</button>
+                </div>
+                <div class="set-row">
+                    <span><b>Clear saved data</b><small>Removes everything stored by the extension</small></span>
+                    <button class="pp-btn pp-btn-ghost danger" id="clearData">Clear</button>
+                </div>
+            </div>
+
+            <p class="fine">Unofficial helper, not affiliated with AIUB. Your data is read from the portal while you're signed in and is stored only in this browser.</p>
+            <div class="credit">Made by <a href="https://t.me/NicknameNai" target="_blank" rel="noopener">@NicknameNai</a></div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../shared/core.js"></script>
+    <script src="../shared/marks.js"></script>
+    <script src="../shared/updates.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

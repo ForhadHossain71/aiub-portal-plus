@@ -1,0 +1,449 @@
+/* AIUB Portal Plus - login page. Scoped to html.pp-on.pp-login so the original page returns when the extension is off. */
+
+html.pp-on.pp-login {
+    min-height: 100%;
+    background-color: var(--pp-bg) !important;
+    background-image:
+        radial-gradient(circle at 12% 16%, color-mix(in srgb, var(--pp-accent) 24%, transparent) 0, transparent 34%),
+        radial-gradient(circle at 90% 86%, color-mix(in srgb, var(--pp-accent-2) 22%, transparent) 0, transparent 38%),
+        radial-gradient(color-mix(in srgb, var(--pp-text) 10%, transparent) 1px, transparent 1.4px) !important;
+    background-size: auto, auto, 22px 22px !important;
+    background-attachment: fixed !important;
+}
+html.pp-on.pp-login body { background: transparent !important; }
+
+/* Layout */
+html.pp-on.pp-login .text-center:has(> .login-form) {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(40px, 6vw, 96px);
+    padding: 32px 20px;
+    text-align: left;
+}
+
+/* Card */
+html.pp-on.pp-login .login-form {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    width: min(420px, 100%) !important;
+    padding: 30px 30px 22px !important;
+    background: color-mix(in srgb, var(--pp-surface) 84%, transparent) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid color-mix(in srgb, var(--pp-text) 9%, transparent) !important;
+    border-radius: 26px !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.5) inset,
+        0 40px 80px -34px rgba(15, 23, 42, 0.45) !important;
+    overflow: hidden;
+    text-align: left;
+    animation: pp-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html.pp-on.pp-login .login-form::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pp-accent), var(--pp-accent-2), #06b6d4);
+}
+html.pp-on.pp-login .login-form br { display: none; }
+
+/* Brand row */
+html.pp-on.pp-login .login-form > div:first-child a { display: block; text-decoration: none; }
+html.pp-on.pp-login .login-form > div:first-child .row { display: flex; align-items: center; gap: 14px; margin: 0; }
+html.pp-on.pp-login .login-form > div:first-child .row > div { width: auto; float: none; padding: 0; text-align: left !important; }
+html.pp-on.pp-login .login-form > div:first-child img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--pp-accent-soft);
+}
+html.pp-on.pp-login .login-form blockquote { border: 0 !important; padding: 0 !important; margin: 0 !important; font-size: inherit; }
+html.pp-on.pp-login .login-form blockquote small::before { content: none !important; }
+html.pp-on.pp-login .aiub_title {
+    margin: 0 0 3px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.4px;
+    color: var(--pp-text) !important;
+}
+html.pp-on.pp-login .aiub_slogan { font-size: 11.5px !important; color: var(--pp-muted) !important; }
+
+/* Heading */
+html.pp-on.pp-login .login_header { display: none !important; }
+html.pp-on.pp-login .pp-login-head { margin: 22px 0 18px; }
+html.pp-on.pp-login .pp-login-head h2 {
+    margin: 0 0 4px;
+    font: 800 25px/1.2 var(--pp-font);
+    letter-spacing: -0.6px;
+    color: var(--pp-text);
+}
+html.pp-on.pp-login .pp-login-head p { margin: 0; font-size: 13.5px; color: var(--pp-text-2); }
+
+/* Fields */
+html.pp-on.pp-login #loginForm .form-group { position: relative; margin-bottom: 12px; }
+html.pp-on.pp-login #loginForm .form-control {
+    height: 50px;
+    font-size: 15px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    color: var(--pp-text);
+    background-color: var(--pp-surface-2) !important;
+    border: 1px solid var(--pp-border) !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+html.pp-on.pp-login #loginForm .form-control:hover { border-color: color-mix(in srgb, var(--pp-accent) 35%, var(--pp-border)) !important; }
+html.pp-on.pp-login #loginForm .form-control:focus {
+    background-color: var(--pp-surface) !important;
+    border-color: var(--pp-accent) !important;
+    box-shadow: 0 0 0 4px var(--pp-accent-soft) !important;
+}
+html.pp-on.pp-login #loginForm .form-control::placeholder { color: var(--pp-muted) !important; opacity: 1; }
+html.pp-on.pp-login #username,
+html.pp-on.pp-login #password { padding-left: 46px !important; }
+html.pp-on.pp-login #password { padding-right: 52px !important; }
+html.pp-on.pp-login #loginForm input:-webkit-autofill,
+html.pp-on.pp-login #loginForm input:-webkit-autofill:hover {
+    -webkit-text-fill-color: var(--pp-text) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--pp-surface-2) inset !important;
+    caret-color: var(--pp-text);
+    transition: background-color 9999s ease-out 0s;
+}
+html.pp-on.pp-login #loginForm input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--pp-surface) inset, 0 0 0 4px var(--pp-accent-soft) !important;
+}
+html.pp-on.pp-login .pp-field-icon {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    color: var(--pp-muted);
+    pointer-events: none;
+    z-index: 3;
+    transition: color 0.2s ease;
+}
+html.pp-on.pp-login .form-group:focus-within .pp-field-icon { color: var(--pp-accent); }
+html.pp-on.pp-login .pp-eye {
+    position: absolute;
+    right: 7px;
+    top: 7px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--pp-muted);
+    cursor: pointer;
+    z-index: 3;
+}
+html.pp-on.pp-login .pp-eye:hover { color: var(--pp-accent); background: var(--pp-accent-soft); }
+html.pp-on.pp-login .pp-eye svg { width: 18px; height: 18px; }
+html.pp-on.pp-login .pp-eye .pp-eye-off { display: none; }
+html.pp-on.pp-login .pp-eye.is-on .pp-eye-on { display: none; }
+html.pp-on.pp-login .pp-eye.is-on .pp-eye-off { display: block; }
+html.pp-on.pp-login #loginForm .field-validation-error {
+    display: block;
+    margin-top: 6px;
+    font: 600 12px var(--pp-font);
+    color: var(--pp-danger) !important;
+}
+html.pp-on.pp-login .validation-summary-errors,
+html.pp-on.pp-login #loginForm .alert {
+    border-radius: 12px;
+    font-size: 13px;
+    background: var(--pp-danger-soft);
+    color: var(--pp-danger);
+    border: 0;
+}
+
+/* Captcha */
+html.pp-on.pp-login #captcha {
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--pp-accent-soft), color-mix(in srgb, var(--pp-accent-2) 10%, transparent));
+    border: 1px dashed color-mix(in srgb, var(--pp-accent) 38%, transparent);
+    animation: pp-rise 0.35s ease both;
+}
+html.pp-on.pp-login #captcha .row { margin: 0; }
+html.pp-on.pp-login #captcha .row + .row { margin-top: 10px; }
+html.pp-on.pp-login #captcha [class*="col-"] { float: none; width: 100%; padding: 0; }
+html.pp-on.pp-login #captcha .row:first-of-type [class*="col-"] { display: flex; align-items: center; gap: 10px; font-size: 0; }
+html.pp-on.pp-login #CaptchaImage {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 52px) !important;
+    height: 56px;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 12px !important;
+    background: #fff;
+    border: 1px solid var(--pp-border);
+}
+html.pp-on.pp-login #captcha .btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 14px;
+}
+html.pp-on.pp-login #captcha .form-group { margin: 0; }
+html.pp-on.pp-login #captcha label {
+    display: block;
+    margin: 0 0 6px;
+    font: 800 11px var(--pp-font);
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--pp-text-2);
+}
+html.pp-on.pp-login #CaptchaInputText {
+    width: 100% !important;
+    max-width: none !important;
+    height: 48px !important;
+    text-align: center;
+    font-size: 18px !important;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Button */
+html.pp-on.pp-login #loginForm .btn-primary:not(#captcha .btn) {
+    position: relative;
+    overflow: hidden;
+    height: 52px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 14px;
+    font: 700 15.5px var(--pp-font);
+    letter-spacing: 0.2px;
+    color: #fff !important;
+    background: linear-gradient(135deg, var(--pp-accent), var(--pp-accent-2)) !important;
+    box-shadow: 0 16px 32px -16px var(--pp-glow) !important;
+    transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+html.pp-on.pp-login #loginForm .btn-primary:not(#captcha .btn):hover {
+    filter: brightness(1.07);
+    box-shadow: 0 20px 38px -16px var(--pp-glow) !important;
+}
+html.pp-on.pp-login #loginForm .btn-primary:not(#captcha .btn):active { transform: translateY(1px) scale(0.995); }
+html.pp-on.pp-login #loginForm .btn-primary:not(#captcha .btn)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    animation: pp-shine 3.4s ease-in-out infinite;
+}
+
+/* Links and notes */
+html.pp-on.pp-login .login_forgotpassword { text-align: center; margin-top: 16px; }
+html.pp-on.pp-login .login_forgotpassword a { font: 600 13px var(--pp-font); }
+html.pp-on.pp-login .pp-remembered {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    padding: 4px 6px 4px 10px;
+    border-radius: 999px;
+    font: 700 11.5px var(--pp-font);
+    color: var(--pp-success);
+    background: var(--pp-success-soft);
+}
+html.pp-on.pp-login .pp-remembered button {
+    border: 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--pp-surface);
+    font: 700 11px var(--pp-font);
+    color: var(--pp-text-2);
+    cursor: pointer;
+}
+html.pp-on.pp-login .pp-remembered button:hover { color: var(--pp-danger); }
+html.pp-on.pp-login .pp-login-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--pp-border);
+    font: 500 11.5px var(--pp-font);
+    color: var(--pp-muted);
+}
+html.pp-on.pp-login .pp-login-note svg { width: 13px; height: 13px; color: var(--pp-success); }
+
+/* Hero */
+html.pp-on.pp-login .pp-login-hero {
+    width: min(460px, 42vw);
+    font-family: var(--pp-font);
+    color: var(--pp-text);
+    animation: pp-rise 0.6s 0.05s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html.pp-on.pp-login .pp-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 999px;
+    font: 700 12px var(--pp-font);
+    color: var(--pp-accent);
+    background: color-mix(in srgb, var(--pp-surface) 80%, transparent);
+    border: 1px solid var(--pp-border);
+    box-shadow: var(--pp-shadow);
+}
+html.pp-on.pp-login .pp-hero-badge i {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--pp-accent), var(--pp-accent-2));
+}
+html.pp-on.pp-login .pp-hero-badge svg { width: 14px; height: 14px; }
+html.pp-on.pp-login .pp-login-hero h1 {
+    margin: 20px 0 14px;
+    font: 800 clamp(34px, 3.6vw, 48px)/1.08 var(--pp-font);
+    letter-spacing: -1.6px;
+    color: var(--pp-text);
+}
+html.pp-on.pp-login .pp-login-hero h1 span {
+    background: linear-gradient(120deg, var(--pp-accent), var(--pp-accent-2) 60%, #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+html.pp-on.pp-login .pp-login-hero > p { margin: 0 0 26px; font-size: 15.5px; line-height: 1.6; color: var(--pp-text-2); max-width: 400px; }
+html.pp-on.pp-login .pp-hero-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+html.pp-on.pp-login .pp-hero-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--pp-surface) 70%, transparent);
+    border: 1px solid var(--pp-border);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+html.pp-on.pp-login .pp-hero-list i {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+html.pp-on.pp-login .pp-hero-list svg { width: 19px; height: 19px; }
+html.pp-on.pp-login .pp-hero-list b { display: block; font-size: 14px; color: var(--pp-text); }
+html.pp-on.pp-login .pp-hero-list span { font-size: 12.5px; color: var(--pp-text-2); }
+html.pp-on.pp-login .pp-hero-foot { margin-top: 18px; font-size: 12px; color: var(--pp-muted); }
+
+@keyframes pp-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes pp-shine {
+    0%, 55% { left: -60%; }
+    100% { left: 130%; }
+}
+
+@media (max-width: 959px) {
+    html.pp-on.pp-login .pp-login-hero { display: none; }
+}
+@media (max-width: 480px) {
+    html.pp-on.pp-login .text-center:has(> .login-form) { padding: 16px; align-items: flex-start; }
+    html.pp-on.pp-login .login-form { padding: 24px 20px 18px !important; border-radius: 22px !important; }
+    html.pp-on.pp-login .pp-login-head h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.pp-on.pp-login .login-form,
+    html.pp-on.pp-login .pp-login-hero,
+    html.pp-on.pp-login #captcha { animation: none; }
+    html.pp-on.pp-login #loginForm .btn-primary::after { animation: none; display: none; }
+}
+
+/* Auto-login solver progress card (added with the auto-login feature).
+   Lives right under the CAPTCHA box while the solver works. */
+html.pp-on.pp-login #captcha { transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+html.pp-on.pp-login #captcha.pp-scanning {
+    position: relative;
+    border-color: var(--pp-accent);
+    box-shadow: 0 0 0 4px var(--pp-accent-soft);
+}
+html.pp-on.pp-login #captcha .pp-scanline {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 2%;
+    height: 32%;
+    border-radius: 10px;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--pp-accent) 18%, transparent), transparent);
+    border-bottom: 2px solid color-mix(in srgb, var(--pp-accent) 55%, transparent);
+    animation: pp-scanmove 1.5s ease-in-out infinite alternate;
+    z-index: 2;
+}
+@keyframes pp-scanmove {
+    from { top: 2%; }
+    to { top: 64%; }
+}
+
+html.pp-on.pp-login #pp-solver {
+    position: relative;
+    overflow: hidden;
+    margin-top: 14px;
+    padding: 14px 16px 13px;
+    border-radius: 16px;
+    background: var(--pp-surface-2);
+    border: 1px solid var(--pp-border);
+    font-family: var(--pp-font);
+    text-align: left;
+    animation: pp-rise 0.35s ease both;
+}
+html.pp-on.pp-login #pp-solver::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pp-accent), var(--pp-accent-2), #06b6d4);
+}
+html.pp-on.pp-login #pp-solver .pp-sv-head { display: flex; align-items: center; gap: 9px; }
+html.pp-on.pp-login #pp-solver .pp-sv-spin {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--pp-accent), var(--pp-accent-2));
+    box-shadow: 0 6px 14px -6px var(--pp-glow);
+}
+html.pp-on.pp-login #pp-solver .pp-sv-spin svg { width: 15px; height: 15px; animation: pp-sv-spin 0.9s linear infinite; }
+html.pp-on.pp-login #pp-solver[data-state="ok"] .pp-sv-spin { background: var(--pp-success); box-shadow: none; }
+html.pp-on.pp-login #pp-solver[data-state="warn"] .pp-sv-spin { background: var(--pp-warn); box-shadow: none; }
+html.pp-on.pp-login #pp-solver[data-state="err"] .pp-sv-spin { background: var(--pp-danger); box-shadow: none; }
+html.pp-on.pp-login #pp-solver[data-state="ok"] .pp-sv-spin svg,
+html.pp-on.pp-login #pp-solver[data-state="warn"] .pp-sv-spin svg,
+html.pp-on.pp-login #pp-solver[data-state="err"] .pp-sv-spin svg { animation: none; }
+@keyframes pp-sv-spin { to { transform: rotate(360deg); } }
+html.pp-on.pp-login #pp-solver .pp-sv-title { font: 800 13px var(--pp-font); letter-spacing: 0.2px; color: var(--pp-text); }
+html.pp-on.pp-login #pp-solver .pp-sv-msg { margin-top: 7px; font-size: 13px; font-weight: 600; color: var(--pp-text-2); }

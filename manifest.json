@@ -1,0 +1,104 @@
+{
+  "manifest_version": 3,
+  "name": "AIUB Portal Plus",
+  "short_name": "Portal Plus",
+  "version": "1.0.0",
+  "minimum_chrome_version": "111",
+  "description": "Unofficial helper for the AIUB student portal: auto-login, smart dashboard, marks targets, routine, planner and CGPA tools.",
+  "author": "Forhad Hossain",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://portal.aiub.edu/*",
+    "https://www.aiub.edu/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "AIUB Portal Plus",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://portal.aiub.edu/*"
+      ],
+      "js": [
+        "src/content/early.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://portal.aiub.edu/*"
+      ],
+      "js": [
+        "src/shared/core.js",
+        "src/shared/marks.js",
+        "src/shared/updates.js",
+        "src/content/parser.js",
+        "src/content/rooms.js",
+        "src/content/planner.js",
+        "src/content/degree.js",
+        "src/content/content.js"
+      ],
+      "css": [
+        "src/content/theme.css",
+        "src/shared/components.css",
+        "src/content/dashboard.css",
+        "src/content/features.css",
+        "src/content/login.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://portal.aiub.edu/",
+        "https://portal.aiub.edu/Login*"
+      ],
+      "js": [
+        "src/shared/core.js",
+        "src/vendor/tesseract/tesseract.min.js",
+        "src/content/solver-templates.js",
+        "src/content/solver-core.js",
+        "src/content/autologin.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://portal.aiub.edu/*"
+      ],
+      "js": [
+        "src/content/errorguard.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/vendor/tesseract/worker.min.js",
+        "src/vendor/tesseract/core/*",
+        "src/vendor/tesseract/lang/*"
+      ],
+      "matches": [
+        "https://portal.aiub.edu/*"
+      ]
+    }
+  ]
+}
