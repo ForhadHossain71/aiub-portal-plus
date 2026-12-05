@@ -23,6 +23,7 @@ Auto-login with a built-in CAPTCHA solver · smart dashboard · marks & final ta
 ## Table of contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Tutorial — how to use it](#tutorial--how-to-use-it)
 - [Updating to a new version](#updating-to-a-new-version)
@@ -42,7 +43,7 @@ Auto-login with a built-in CAPTCHA solver · smart dashboard · marks & final ta
 |---|---|---|
 | 🔐 | **Auto-login help** | Solves the portal's maths CAPTCHA and fills in the answer. It only fills an answer it is sure about, and you still click **Log In** yourself. Your password is **never stored**. |
 | 🏠 | **Smart dashboard** | Next class with a live countdown, today's classes, weekly routine (export as PNG), upcoming exams with seat plan, notes & notices, and the academic-calendar timeline. |
-| 🎯 | **Marks & final targets** | Clear per-course cards: your Mid score in big type, the grade it earns, and exactly how many Final marks you need for every grade from A+ to D. Includes a what-if slider and faculty bonus handling. |
+| 🎯 | **Marks & final targets** | Clear per-course cards: your Mid score, the grade it earns, and exactly how many Final marks you need for every grade from A+ to D. Includes a what-if slider and faculty bonus handling. |
 | 📊 | **CGPA calculator** | Calculate from grades or from mid/final marks, plan a target CGPA, see your GPA trend chart and export to CSV. |
 | 🗓️ | **Registration planner** | Browse all offered sections with live seat counts, build a clash-free plan, then copy it or save it as an image. |
 | 🎓 | **Degree progress** | On the Curriculum page: credits done, in progress and remaining, plus an estimated graduation semester. |
@@ -50,6 +51,29 @@ Auto-login with a built-in CAPTCHA solver · smart dashboard · marks & final ta
 | 🧭 | **Room decoder & calendar export** | Click any room code to see its building, floor and wing; add your class routine to Google/Outlook calendar with an `.ics` file. |
 | ⚡ | **Theme on / off** | One power button switches the new look off and returns the portal to its original design instantly. |
 | 🛠️ | **Error auto-recovery** | When the portal shows an ASP.NET server error (the common anti-forgery error after login), it refreshes once and then reopens the home page — never loops. |
+
+---
+
+## Screenshots
+
+> All screenshots use **demo data** — no real student information.
+
+### Portal dashboard
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Portal dashboard with CGPA, credits, today's classes, upcoming exams, notices, weekly routine and academic calendar" width="900">
+</p>
+
+### Toolbar popup
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/popup-home.png" alt="Popup home tab" width="200"><br><sub><b>Home</b> — CGPA, current class, next exam</sub></td>
+    <td align="center"><img src="docs/screenshots/popup-routine.png" alt="Popup routine tab" width="200"><br><sub><b>Routine</b> — day view with rooms</sub></td>
+    <td align="center"><img src="docs/screenshots/popup-marks.png" alt="Popup marks tab" width="200"><br><sub><b>Marks</b> — Final marks needed per grade</sub></td>
+    <td align="center"><img src="docs/screenshots/popup-cgpa.png" alt="Popup CGPA calculator tab" width="200"><br><sub><b>CGPA</b> — what-if calculator</sub></td>
+  </tr>
+</table>
 
 ---
 
