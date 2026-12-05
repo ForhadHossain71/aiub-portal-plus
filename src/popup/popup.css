@@ -68,9 +68,11 @@ a { color: var(--pp-accent); text-decoration: none; }
 }
 .icon-btn:hover { color: var(--pp-accent); border-color: var(--pp-accent); background: var(--pp-accent-soft); }
 .icon-btn.is-busy .pp-i { animation: pp-spin 0.9s linear infinite; }
-.power-btn.is-on { color: var(--pp-success); border-color: color-mix(in srgb, var(--pp-success) 45%, var(--pp-border)); background: var(--pp-success-soft); }
-.power-btn.is-off { color: var(--pp-muted); background: var(--pp-surface-2); }
-.power-btn.is-off:hover { color: var(--pp-success); border-color: var(--pp-success); background: var(--pp-success-soft); }
+/* Power button: green = theme on, red = theme off. */
+.power-btn.is-on { color: var(--pp-success); border-color: color-mix(in srgb, var(--pp-success) 55%, var(--pp-border)); background: var(--pp-success-soft); }
+.power-btn.is-on:hover { color: #fff; border-color: var(--pp-success); background: var(--pp-success); }
+.power-btn.is-off { color: var(--pp-danger); border-color: color-mix(in srgb, var(--pp-danger) 55%, var(--pp-border)); background: var(--pp-danger-soft); }
+.power-btn.is-off:hover { color: #fff; border-color: var(--pp-danger); background: var(--pp-danger); }
 
 /* Tabs */
 .tabs {
