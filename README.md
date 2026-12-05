@@ -64,6 +64,12 @@ Auto-login with a built-in CAPTCHA solver · smart dashboard · marks & final ta
   <img src="docs/screenshots/dashboard.png" alt="Portal dashboard with CGPA, credits, today's classes, upcoming exams, notices, weekly routine and academic calendar" width="900">
 </p>
 
+### Registration planner (Offered Courses page)
+
+<p align="center">
+  <img src="docs/screenshots/planner.png" alt="Registration planner: search offered sections, add them to a plan, see seat counts, clashes and a weekly timetable" width="900">
+</p>
+
 ### Toolbar popup
 
 <table>

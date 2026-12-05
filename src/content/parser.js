@@ -487,7 +487,7 @@
     PP.parseOffered = (doc) => {
         const t = [...doc.querySelectorAll("#main-content table")].find((x) => /Class ID/i.test(x.rows[0]?.textContent || "") && /Cap/i.test(x.rows[0]?.textContent || ""));
         if (!t) return null;
-        const heading = [...doc.querySelectorAll("#main-content *")].map((e) => (e.children.length ? "" : txt(e))).find((s) => /Offered Sections/i.test(s)) || "";
+        const heading = [...doc.querySelectorAll("#main-content *")].map((e) => (e.children.length ? "" : txt(e))).find((s) => /Offered Sections\s*-\s*\S/i.test(s)) || "";
         const semester = (/Offered Sections\s*-\s*(.+)$/i.exec(heading) || [])[1] || "";
         const sections = [];
         for (const r of t.rows) {

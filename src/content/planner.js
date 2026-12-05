@@ -22,7 +22,7 @@
             <div class="pp-pl-loading">
                 <div class="pp-pl-load-head">
                     <span class="pp-pl-spinner"></span>
-                    <div><b>Offered sections load hocche…</b><span>Sob section ene planner sajano hocche — boro list, ektu somoy lagte pare</span></div>
+                    <div><b>Loading offered sections…</b><span>Building your planner from every section. Large lists can take a moment.</span></div>
                 </div>
                 <div class="pp-sk pp-sk-search"></div>
                 <div class="pp-pl-load-pills"><i class="pp-sk"></i><i class="pp-sk"></i><i class="pp-sk"></i><i class="pp-sk"></i><i class="pp-sk"></i></div>
