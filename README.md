@@ -89,8 +89,8 @@ Portal Plus is installed as an *unpacked* extension. It takes about one minute.
 
 ### Step 1 — Download
 
-- Click the green **Code** button at the top of this page → **Download ZIP**,
-  **or** download the latest ZIP from the [**Releases**](../../releases) page.
+- Download **[aiub-portal-plus-v1.0.0.zip](https://github.com/ForhadHossain71/aiub-portal-plus/releases/latest/download/aiub-portal-plus-v1.0.0.zip)** from the latest [**release**](../../releases/latest),
+  **or** click the green **Code** button at the top of this page → **Download ZIP**.
 - Unzip it anywhere you like (for example `Documents\aiub-portal-plus`).
 
 > [!IMPORTANT]
